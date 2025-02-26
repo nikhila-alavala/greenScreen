@@ -3,6 +3,7 @@ import { createDrawerNavigator } from '@react-navigation/drawer';
 import HomeScreen from './screens/HomeScreen';
 import LoginScreen from './screens/LoginScreen';
 import SignupScreen from './screens/SignupScreen';
+import ScreenTimeScreen from './screens/ScreenTimeScreen';
 
 const Drawer = createDrawerNavigator();
 
@@ -12,6 +13,7 @@ export default function Index() {
       <Drawer.Screen name="Home" component={HomeScreen} />
       <Drawer.Screen name="Login" component={LoginScreen} />
       <Drawer.Screen name="Signup" component={SignupScreen} />
+      <Drawer.Screen name="ScreenTime" component={ScreenTimeScreen} />
     </Drawer.Navigator>
   );
 }
