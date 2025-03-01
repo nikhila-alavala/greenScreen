@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PieChart } from 'react-native-chart-kit';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 
 // Define a type for social media platforms
@@ -24,6 +25,13 @@ const screenTimeData: Record<SocialMediaPlatform, number> = {
   TikTok: 90,
 };
 
+const totalMinutes = Object.values(screenTimeData).reduce((total, minutes) => total + minutes, 0);
+
+// Convert to hours (round to 2 decimal places)
+const totalHours = (totalMinutes / 60).toFixed(2);
+
+
+
 const CO2_PER_PHONE_CHARGE = 12.4; // grams of CO₂ to charge a smartphone 
 
 export default function ScreenTimeScreen() {
@@ -44,8 +52,46 @@ export default function ScreenTimeScreen() {
   const increaseGoal = () => setScreenTimeGoal(prev => prev + 1);
   const decreaseGoal = () => setScreenTimeGoal(prev => (prev > 0 ? prev - 1 : 0));
 
+  const pieData = (Object.keys(screenTimeData) as SocialMediaPlatform[]).map(platform => ({
+    name: `mins - ${platform}`,  // Show platform name only
+    population: screenTimeData[platform],  // Keep the screen time in minutes
+    color: platform === "YouTube" ? "red" :
+           platform === "Twitter" ? "lightblue" :
+           platform === "Facebook" ? "darkblue" :
+           platform === "Instagram" ? "pink" :
+           platform === "TikTok" ? "black" : "white",
+    legendFontColor: "#000000", // Optional, customize the legend color
+    legendFontSize: 11, // Optional, remove the legend text
+  })).sort((a, b) => b.population - a.population); // Sort by descending order
+
   return (
     <View style={styles.container}>
+      {/* Pie Chart at the top */}
+      <View style={styles.pieChartContainer}>
+        <Text style={styles.label}>Total Time Spent: {totalHours} hours</Text>
+        <PieChart
+          data={pieData}
+          width={400}
+          height={280}
+          chartConfig={{
+            backgroundColor: "white",
+            backgroundGradientFrom: "#fff",
+            backgroundGradientTo: "#fff",
+            decimalPlaces: 1,
+            color: (opacity = 1) => `rgba(234, 65, 244, ${opacity})`,
+            style: {
+              marginVertical: 0,
+              borderRadius: 0,
+            },
+          }}
+          accessor="population"
+          backgroundColor="transparent"
+          paddingLeft="20"
+          absolute
+        />
+      </View>
+
+      {/* Other components below */}
       <View style={styles.grid}>
         <View style={styles.box}>
           <Text style={styles.label}>Screentime Goal</Text>
@@ -80,7 +126,7 @@ export default function ScreenTimeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-start', // Align all components at the top
     alignItems: 'center',
     backgroundColor: 'green',
     padding: 20,
@@ -139,5 +185,9 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: 'black',
   },
+  pieChartContainer: {
+    marginTop: 0,  // Set to 0 or smaller value to move the chart closer to the top
+    justifyContent: 'center',
+    alignItems: 'center',
+  }
 });
-  
