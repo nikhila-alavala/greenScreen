@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { PieChart } from 'react-native-chart-kit';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import * as FileSystem from 'expo-file-system';
+import { Asset } from 'expo-asset';
 
 // Define a type for social media platforms
 type SocialMediaPlatform = "YouTube" | "Twitter" | "Facebook" | "LinkedIn" | "Instagram" | "TikTok";
@@ -24,6 +26,20 @@ const screenTimeData: Record<SocialMediaPlatform, number> = {
   Instagram: 50,
   TikTok: 90,
 };
+
+// const screenTimeData: Record<SocialMediaPlatform, number> = require('../assets/screen_time_data.json');
+
+
+console.log(screenTimeData);
+
+
+
+
+
+
+
+
+
 
 const totalMinutes = Object.values(screenTimeData).reduce((total, minutes) => total + minutes, 0);
 
