@@ -55,11 +55,11 @@ export default function ScreenTimeScreen() {
   const pieData = (Object.keys(screenTimeData) as SocialMediaPlatform[]).map(platform => ({
     name: `mins - ${platform}`,  // Show platform name only
     population: screenTimeData[platform],  // Keep the screen time in minutes
-    color: platform === "YouTube" ? "red" :
-           platform === "Twitter" ? "lightblue" :
-           platform === "Facebook" ? "darkblue" :
-           platform === "Instagram" ? "pink" :
-           platform === "TikTok" ? "black" : "white",
+    color: platform === "YouTube" ? "#2E8B57" :       
+           platform === "Twitter" ? "#32CD32" :       
+           platform === "Facebook" ?  "#ADFF2F" :      
+           platform === "Instagram" ? "#8FBC8F" :    
+           platform === "TikTok" ?  "#006400" : "#00FF00",
     legendFontColor: "#000000", // Optional, customize the legend color
     legendFontSize: 11, // Optional, remove the legend text
   })).sort((a, b) => b.population - a.population); // Sort by descending order
