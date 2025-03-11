@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { PieChart } from 'react-native-chart-kit';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import * as FileSystem from 'expo-file-system';
 import { Asset } from 'expo-asset';
 
@@ -52,6 +52,7 @@ const CO2_PER_PHONE_CHARGE = 12.4; // grams of CO₂ to charge a smartphone
 
 export default function ScreenTimeScreen() {
   const [screenTimeGoal, setScreenTimeGoal] = useState(2); // Default 2 hours
+  const [alertShown, setAlertShown] = useState(false);
 
   // Function to calculate total CO₂ emissions
   const calculateTotalEmissions = (): number => {
@@ -64,6 +65,21 @@ export default function ScreenTimeScreen() {
     const totalCO2 = calculateTotalEmissions();
     return (totalCO2 / CO2_PER_PHONE_CHARGE).toFixed(1); // One decimal place
   };
+
+  // Show alert when goal reaches or exceeds 4 hours
+  useEffect(() => {
+    if (screenTimeGoal >= 4 && !alertShown) {
+      Alert.alert(
+        "Goal Reached",
+        `Your screen time goal is now ${screenTimeGoal} hours, which is equivalent to charging ${calculatePhonesCharged()} phones!`
+      );
+      setAlertShown(true);
+    }
+
+    if (screenTimeGoal < 4) {
+      setAlertShown(false);
+    }
+  }, [screenTimeGoal]);
 
   const increaseGoal = () => setScreenTimeGoal(prev => prev + 1);
   const decreaseGoal = () => setScreenTimeGoal(prev => (prev > 0 ? prev - 1 : 0));
