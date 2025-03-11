@@ -68,15 +68,16 @@ export default function ScreenTimeScreen() {
 
   // Show alert when goal reaches or exceeds 4 hours
   useEffect(() => {
-    if (screenTimeGoal >= 4 && !alertShown) {
+    const totalCO2 = calculateTotalEmissions();
+    if (totalCO2 >= (CO2_PER_PHONE_CHARGE * 20) && !alertShown) {
       Alert.alert(
-        "Goal Reached",
-        `Your screen time goal is now ${screenTimeGoal} hours, which is equivalent to charging ${calculatePhonesCharged()} phones!`
+        "High Usage",
+        `Your screen time usage is equivalent to charging ${calculatePhonesCharged()} phones!`
       );
       setAlertShown(true);
     }
 
-    if (screenTimeGoal < 4) {
+    if (totalCO2 < (CO2_PER_PHONE_CHARGE * 20)) {
       setAlertShown(false);
     }
   }, [screenTimeGoal]);
