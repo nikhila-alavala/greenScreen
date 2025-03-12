@@ -46,9 +46,18 @@ const totalMinutes = Object.values(screenTimeData).reduce((total, minutes) => to
 // Convert to hours (round to 2 decimal places)
 const totalHours = (totalMinutes / 60).toFixed(2);
 
-
+//Temporary constant that represents "last week's" screen time data
+const lastWeekScreenTimeData: Record<SocialMediaPlatform, number> = {
+  YouTube: 50,  
+  Twitter: 40,
+  Facebook: 35,
+  LinkedIn: 25,
+  Instagram: 60,
+  TikTok: 100,
+};
 
 const CO2_PER_PHONE_CHARGE = 12.4; // grams of CO₂ to charge a smartphone 
+const POWER_CONSUMPTION_PER_MIN = 3; //how much wattage is consumed per minute for smartphone (Sai found this from web, can change if needed)
 
 export default function ScreenTimeScreen() {
   const [screenTimeGoal, setScreenTimeGoal] = useState(2); // Default 2 hours
@@ -64,6 +73,26 @@ export default function ScreenTimeScreen() {
   const calculatePhonesCharged = (): string => {
     const totalCO2 = calculateTotalEmissions();
     return (totalCO2 / CO2_PER_PHONE_CHARGE).toFixed(1); // One decimal place
+  };
+  
+  // Function to calculate saved energy 
+  const calculateSavedEnergy = (): string => {
+    const lastWeekEnergyUsed = (Object.keys(lastWeekScreenTimeData) as SocialMediaPlatform[])
+    .reduce((total, platform) => total + lastWeekScreenTimeData[platform] * POWER_CONSUMPTION_PER_MIN, 0);
+    const currentEnergyUsed = (Object.keys(screenTimeData) as SocialMediaPlatform[])
+    .reduce((total, platform) => total + screenTimeData[platform] * POWER_CONSUMPTION_PER_MIN, 0);
+    // Calculate energy saved (ensure non-negative values)
+    const energySaved = Math.max(lastWeekEnergyUsed - currentEnergyUsed, 0);
+    return (energySaved / 60).toFixed(1); // Convert watt-minutes to watt-hours (Wh)
+  };
+
+  //Function to calculate weekly emission trend (currently uses a placeholder for last week's data)
+  const calculateWeeklyEmissionsTrend = (): string => {
+    const lastWeekEmissions = (Object.keys(lastWeekScreenTimeData) as SocialMediaPlatform[])
+      .reduce((total, platform) => total + lastWeekScreenTimeData[platform] * socialMediaEmissions[platform], 0);
+    const currentEmissions = calculateTotalEmissions();
+    const percentageChange = ((currentEmissions - lastWeekEmissions) / lastWeekEmissions) * 100;
+    return `${percentageChange > 0 ? "+" : ""}${percentageChange.toFixed(1)}%`;
   };
 
   // Show alert when goal reaches or exceeds 4 hours
@@ -141,11 +170,11 @@ export default function ScreenTimeScreen() {
         </View>
         <View style={styles.box}>
           <Text style={styles.label}>Weekly Emissions Trend</Text>
-          <Text style={styles.value}>15% more</Text>
+          <Text style={styles.value}>{calculateWeeklyEmissionsTrend()}</Text>
         </View>
         <View style={styles.box}>
           <Text style={styles.label}>Saved Energy</Text>
-          <Text style={styles.value}>45 hours</Text>
+          <Text style={styles.value}>{calculateSavedEnergy()} hours</Text>
         </View>
         <View style={styles.box}>
           <Text style={styles.label}>Carbon Equivalents</Text>
