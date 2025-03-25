@@ -18,16 +18,16 @@ const socialMediaEmissions: Record<SocialMediaPlatform, number> = {
 };
 
 // Example screen time per platform in minutes
-const screenTimeData: Record<SocialMediaPlatform, number> = {
-  YouTube: 60,   // 1 hour
-  Twitter: 30,
-  Facebook: 40,
-  LinkedIn: 20,
-  Instagram: 50,
-  TikTok: 90,
-};
+// const screenTimeData: Record<SocialMediaPlatform, number> = {
+//   YouTube: 60,   // 1 hour
+//   Twitter: 30,
+//   Facebook: 40,
+//   LinkedIn: 20,
+//   Instagram: 50,
+//   TikTok: 90,
+// };
 
-// const screenTimeData: Record<SocialMediaPlatform, number> = require('../assets/screen_time_data.json');
+const screenTimeData: Record<SocialMediaPlatform, number> = require('../assets/screen_time_data.json');
 
 
 console.log(screenTimeData);

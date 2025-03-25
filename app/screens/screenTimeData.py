@@ -71,7 +71,7 @@ def get_screentimeHelper():
     target_apps = ["com.burbn.instagram", "com.linkedin.LinkedIn", "com.facebook.Messenger", "com.atebits.Tweetie2", "com.zhiliaoapp.musically", "com.google.ios.youtube"]
     target_device_model = "iPhone14,7"  # iPhone 7
 
-    # print(data)
+    print(data)
 
     # Parse the fetched data
     for row in data:
@@ -82,7 +82,7 @@ def get_screentimeHelper():
         device_model = row[7]  # Device model is in the 8th column (index 7)
 
         # Only process data for the target apps and device model
-        if app_name in target_apps and device_model == target_device_model:
+        if app_name in target_apps and device_model != None: ## only iphone target device model will be not None
             screentime_data[app_name] = screentime_data.get(app_name, 0) + usage
     
     key_mapping = {
@@ -93,6 +93,8 @@ def get_screentimeHelper():
         "com.facebook.Messenger": 'Facebook', 
         "com.atebits.Tweetie2": 'Twitter',
     }
+
+    #bundle id finder: https://offcornerdev.com/bundleid.html
 
     new_dict = {key_mapping.get(k, k): math.ceil(v) for k, v in screentime_data.items()}
 
