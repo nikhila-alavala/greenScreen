@@ -44,7 +44,8 @@
     "react-native-web": "~0.19.13",
     "react-native-webview": "13.12.5",
     "victory-native": "^37.3.6",
-    "expo-file-system": "~18.0.11"
+    "expo-file-system": "~18.0.11",
+    "lucide-react": "^0.320.0"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
