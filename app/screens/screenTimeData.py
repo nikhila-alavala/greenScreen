@@ -25,7 +25,8 @@ def query_database():
 
     # Get the current date and the beginning of today (midnight)
     now = datetime.now()
-    start_of_today = datetime(now.year, now.month, now.day - 1)  # midnight today
+    start_of_today = datetime(now.year, now.month, now.day) - timedelta(days=1)
+
     start_timestamp = int(start_of_today.timestamp()) - 978307200 # Convert to Unix timestamp and subtract to convert to mac Timestamp.
     # print(start_timestamp)
 

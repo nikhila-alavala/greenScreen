@@ -33,28 +33,15 @@ const screenTimeData: Record<SocialMediaPlatform, number> = require('../assets/s
 console.log(screenTimeData);
 
 
-
-
-
-
-
-
-
-
 const totalMinutes = Object.values(screenTimeData).reduce((total, minutes) => total + minutes, 0);
 
 // Convert to hours (round to 2 decimal places)
 const totalHours = (totalMinutes / 60).toFixed(2);
 
 //Temporary constant that represents "last week's" screen time data
-const lastWeekScreenTimeData: Record<SocialMediaPlatform, number> = {
-  YouTube: 50,  
-  Twitter: 40,
-  Facebook: 35,
-  LinkedIn: 25,
-  Instagram: 60,
-  TikTok: 100,
-};
+const lastWeekScreenTimeData: Record<SocialMediaPlatform, number> = require('../assets/last_week_data.json');
+
+console.log(lastWeekScreenTimeData);
 
 const CO2_PER_PHONE_CHARGE = 12.4; // grams of CO₂ to charge a smartphone 
 const POWER_CONSUMPTION_PER_MIN = 3; //how much wattage is consumed per minute for smartphone (Sai found this from web, can change if needed)
