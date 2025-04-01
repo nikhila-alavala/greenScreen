@@ -164,7 +164,7 @@ export default function ScreenTimeScreen() {
           <Text style={styles.value}>{calculateSavedEnergy()} hours</Text>
         </View>
         <View style={styles.box}>
-          <Text style={styles.label}>Carbon Equivalents</Text>
+          <Text style={styles.label}>Usage could've charged</Text>
           <Text style={styles.value}>{calculatePhonesCharged()} phones</Text>
         </View>
       </View>
