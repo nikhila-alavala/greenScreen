@@ -17,14 +17,7 @@ const socialMediaEmissions: Record<SocialMediaPlatform, number> = {
   TikTok: 2.63,
 };
 
-const screenTimeData: Record<SocialMediaPlatform, number> = {
-  YouTube: 60,
-  Twitter: 30,
-  Facebook: 40,
-  LinkedIn: 20,
-  Instagram: 50,
-  TikTok: 90,
-};
+const screenTimeData: Record<SocialMediaPlatform, number> = require('../assets/screen_time_data.json');
 
 const socialMediaIcons: Record<SocialMediaPlatform, string> = {
   YouTube: "youtube",
