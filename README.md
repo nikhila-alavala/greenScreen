@@ -1,50 +1,77 @@
-# Welcome to your Expo app 👋
+# 📱 Social Carbon Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Track your social media screen time and understand its **carbon footprint**.  
+Empower yourself with insights, comparisons, and educational tips to reduce digital emissions. 🌍✨
 
-## Get started
+---
 
-1. Install dependencies
+## 🔧 Features
 
-   ```bash
-   npm install
-   ```
+### 🏠 Home
 
-2. Start the app
+A clean, minimal landing page to orient users and navigate across the app.
 
-   ```bash
-    npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+### 📊 Dashboard
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+A visual overview of your digital behavior:
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- **Pie Chart** showing the proportion of time spent on major social media apps.
+- Instant snapshot of which apps dominate your screen time.
 
-## Get a fresh project
+---
 
-When you're ready, run:
+### ⏱️ Screen Time Statistics
+
+Dig deeper into time and emissions:
+
+- **Bar Chart** for each app showing time spent and associated **CO₂ emissions**.
+- **Toggle Between Timeframes**: View data for:
+  - 🗓️ Weekly
+  - 📅 Monthly
+  - 📈 Yearly
+
+---
+
+### 🌱 Tips
+
+Get **educational tips** tailored by generation to help reduce digital emissions.  
+Bite-sized, actionable, and empowering.
+
+---
+
+### ⚖️ Emissions Impacts
+
+See how your personal emissions compare to real-world equivalents:
+
+- 📱 Phones Charged
+- 🚗 Miles Driven
+- 🏭 Pounds of Coal Burned
+- 💡 Lightbulb Hours
+- ✈️ Flights Taken
+
+Make abstract numbers feel real.
+
+---
+
+## 📷 Screenshots (Coming Soon)
+
+_Add visuals for Dashboard, Screen Time Stats, Tips, and Emissions Impacts pages._
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js & npm
+- Expo CLI
+
+### Installation
 
 ```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+git clone https://github.com/yourusername/social-carbon-tracker.git
+cd social-carbon-tracker
+npm install
+npx expo start

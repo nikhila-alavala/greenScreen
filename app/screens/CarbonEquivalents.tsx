@@ -44,37 +44,16 @@ export default function CarbonEquivalentsScreen() {
     ]);
 
     // Example screen time per platform in minutes per day
-    const screenTimeData: Record<SocialMediaPlatform, number> = {
-        YouTube: 60,
-        Twitter: 30,
-        Facebook: 40,
-        LinkedIn: 20,
-        Instagram: 50,
-        TikTok: 90,
-    };
+    // const screenTimeData: Record<SocialMediaPlatform, number> = {
+    //     YouTube: 60,
+    //     Twitter: 30,
+    //     Facebook: 40,
+    //     LinkedIn: 20,
+    //     Instagram: 50,
+    //     TikTok: 90,
+    // };
 
-//   const [screenTimeData, setScreenTimeData] = useState<Record<SocialMediaPlatform, number>>({
-//     YouTube: 0,
-//     Twitter: 0,
-//     Facebook: 0,
-//     LinkedIn: 0,
-//     Instagram: 0,
-//     TikTok: 0,
-//   });
-
-//   useEffect(() => {
-//     const loadScreenTimeData = async () => {
-//       try {
-//         const fileUri = FileSystem.documentDirectory + 'screen_time_data.json';
-//         const fileContents = await FileSystem.readAsStringAsync(fileUri);
-//         const data = JSON.parse(fileContents);
-//         setScreenTimeData(data);
-//       } catch (error) {
-//         console.error("Error loading screen time data:", error);
-//       }
-//     };
-//     loadScreenTimeData();
-//   }, []);
+  const screenTimeData: Record<SocialMediaPlatform, number> = require('../assets/screen_time_data.json');
 
     const calculateTotalEmissions = (): number => {
         return (Object.keys(screenTimeData) as SocialMediaPlatform[])
