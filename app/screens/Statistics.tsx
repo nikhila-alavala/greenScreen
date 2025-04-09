@@ -1,6 +1,3 @@
-
-
-
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, FlatList, Dimensions } from 'react-native';
 import { BarChart } from 'react-native-chart-kit';
@@ -17,7 +14,9 @@ const socialMediaEmissions: Record<SocialMediaPlatform, number> = {
   TikTok: 2.63,
 };
 
-const screenTimeData: Record<SocialMediaPlatform, number> = require('../assets/screen_time_data.json');
+// Import datasets
+const dailyData: Record<SocialMediaPlatform, number> = require('../assets/screen_time_data.json');
+const weeklyData: Partial<Record<SocialMediaPlatform, number>> = require('../assets/last_week_data.json');
 
 const socialMediaIcons: Record<SocialMediaPlatform, string> = {
   YouTube: "youtube",
@@ -29,18 +28,29 @@ const socialMediaIcons: Record<SocialMediaPlatform, string> = {
 };
 
 const timeFrames = ["Daily", "Weekly", "Monthly", "Yearly"];
-
 const screenWidth = Dimensions.get('window').width;
 
 export default function Statistics() {
   const [selectedTimeFrame, setSelectedTimeFrame] = useState("Daily");
 
-  const data = Object.keys(screenTimeData) as SocialMediaPlatform[];
+  // Determine which data to use
+  const getScreenTimeData = (): Partial<Record<SocialMediaPlatform, number>> => {
+    switch (selectedTimeFrame) {
+      case "Weekly":
+        return weeklyData;
+      case "Daily":
+      default:
+        return dailyData;
+    }
+  };
+
+  const currentData = getScreenTimeData();
+  const data = Object.keys(currentData) as SocialMediaPlatform[];
 
   const chartData = {
     labels: data,
     datasets: [{
-      data: data.map(platform => screenTimeData[platform]),
+      data: data.map(platform => currentData[platform] ?? 0),
     }],
   };
 
@@ -56,7 +66,11 @@ export default function Statistics() {
     <View style={styles.container}>
       <View style={styles.timeFrameContainer}>
         {timeFrames.map((frame) => (
-          <TouchableOpacity key={frame} onPress={() => setSelectedTimeFrame(frame)} style={styles.timeFrameButton}>
+          <TouchableOpacity
+            key={frame}
+            onPress={() => setSelectedTimeFrame(frame)}
+            style={[styles.timeFrameButton, selectedTimeFrame === frame && styles.selectedButton]}
+          >
             <Text style={styles.timeFrameText}>{frame}</Text>
           </TouchableOpacity>
         ))}
@@ -67,11 +81,11 @@ export default function Statistics() {
         width={screenWidth + 30}
         height={220}
         chartConfig={{
-          backgroundColor: "green", // Changed to green
-          backgroundGradientFrom: "green", // Changed to green
-          backgroundGradientTo: "green", // Changed to green
+          backgroundColor: "green",
+          backgroundGradientFrom: "green",
+          backgroundGradientTo: "green",
           decimalPlaces: 0,
-          color: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`, // Changed to white for better contrast
+          color: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
           barPercentage: 0.5,
           useShadowColorFromDataset: false,
         }}
@@ -91,8 +105,10 @@ export default function Statistics() {
                 <MaterialCommunityIcons name={socialMediaIcons[item]} size={24} color="white" style={styles.icon} />
                 <Text style={styles.appText}>{item}</Text>
               </View>
-              <Text style={styles.cell}>{screenTimeData[item]} mins</Text>
-              <Text style={styles.cell}>{(screenTimeData[item] * socialMediaEmissions[item]).toFixed(2)} g CO₂</Text>
+              <Text style={styles.cell}>{currentData[item]} mins</Text>
+              <Text style={styles.cell}>
+                {(currentData[item]! * (socialMediaEmissions[item] ?? 0)).toFixed(2)} g CO₂
+              </Text>
             </View>
           )}
         />
@@ -118,6 +134,9 @@ const styles = StyleSheet.create({
     padding: 10,
     backgroundColor: "#4caf50",
     borderRadius: 5,
+  },
+  selectedButton: {
+    backgroundColor: "#2e7d32",
   },
   timeFrameText: {
     color: "white",
@@ -171,7 +190,7 @@ const styles = StyleSheet.create({
   appText: {
     color: 'white',
   },
-})
+});
 
 
 
