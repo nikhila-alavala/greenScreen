@@ -18,7 +18,8 @@ A clean, minimal landing page to orient users and navigate across the app.
 A visual overview of your digital behavior:
 
 - **Pie Chart** showing the proportion of time spent on major social media apps.
-- Instant snapshot of which apps dominate your screen time.
+- Instant snapshot of which apps dominate your screen time. 
+- Allows you to adjust screentime goal, view weekly emissions trend, view saved energy, and more. 
 
 ---
 
@@ -36,8 +37,7 @@ Dig deeper into time and emissions:
 
 ### 🌱 Tips
 
-Get **educational tips** tailored by generation to help reduce digital emissions.  
-Bite-sized, actionable, and empowering.
+Get **educational tips** to help reduce digital emissions even when you are using social media apps.
 
 ---
 
@@ -48,16 +48,8 @@ See how your personal emissions compare to real-world equivalents:
 - 📱 Phones Charged
 - 🚗 Miles Driven
 - 🏭 Pounds of Coal Burned
-- 💡 Lightbulb Hours
-- ✈️ Flights Taken
-
-Make abstract numbers feel real.
-
----
-
-## 📷 Screenshots (Coming Soon)
-
-_Add visuals for Dashboard, Screen Time Stats, Tips, and Emissions Impacts pages._
+- 💡 Home Energy Usage
+- 🌱 Bags of Trash Recycled
 
 ---
 
