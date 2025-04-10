@@ -25,10 +25,13 @@ def query_database():
 
     # Get the current date and the beginning of today (midnight)
     now = datetime.now()
-    start_of_today = datetime(now.year, now.month, now.day) - timedelta(days=1)
-
+    start_of_today = datetime(now.year, now.month, now.day) - timedelta(days=7) ##from 7 days ago to right now (a week time span)
     start_timestamp = int(start_of_today.timestamp()) - 978307200 # Convert to Unix timestamp and subtract to convert to mac Timestamp.
     # print(start_timestamp)
+
+    
+    end_of_range = datetime(now.year, now.month, now.day)  - timedelta(days=6) # Midnight tonight (start of tomorrow)
+    end_timestamp = int(end_of_range.timestamp()) - 978307200
 
     # Query to get screen time data for today
     with sqlite3.connect(knowledge_db) as con:
@@ -56,11 +59,11 @@ def query_database():
             ON ZSOURCE.ZDEVICEID = ZSYNCPEER.ZDEVICEID
         WHERE
             ZSTREAMNAME = "/app/usage"
-            AND ZSTARTDATE >= ?  -- Filter for today only
+            AND ZSTARTDATE >= ? AND ZSTARTDATE < ?  
         ORDER BY
             ZSTARTDATE DESC
         """
-        cur.execute(query, (start_timestamp, ))
+        cur.execute(query, (start_timestamp, end_timestamp))
         return cur.fetchall()
 
 def get_screentimeHelper():
@@ -72,11 +75,11 @@ def get_screentimeHelper():
     target_apps = ["com.burbn.instagram", "com.linkedin.LinkedIn", "com.facebook.Messenger", "com.atebits.Tweetie2", "com.zhiliaoapp.musically", "com.google.ios.youtube"]
     target_device_model = "iPhone14,7"  # iPhone 7
 
-    print(data)
+    # print(data)
 
     # Parse the fetched data
     for row in data:
-        # if row[7] == target_device_model:
+        # if row[7] != None:
         #     print(row)
         app_name = row[0]
         usage = row[1] / 60  # Convert from seconds to minutes
